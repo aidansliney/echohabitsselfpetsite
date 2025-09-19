@@ -195,8 +195,8 @@ function App() {
             <div className="relative">
               <div className="relative bg-gradient-to-br from-orange-100 to-pink-100 rounded-3xl p-8 transform rotate-3 hover:rotate-0 transition-transform duration-300">
                 <img 
-                  src="https://images.pexels.com/photos/12522936/pexels-photo-12522936.jpeg?auto=compress&cs=tinysrgb&w=800"
-                  alt="Echo 3D Fox Companion in beautiful wellness environment"
+                  src="/ChatGPT Image Sep 19, 2025, 12_55_12 PM.png"
+                  alt="Echo the 3D fox companion meditating peacefully in a beautiful forest environment"
                   className="w-full h-96 object-cover rounded-2xl shadow-2xl"
                 />
                 <div className="absolute -top-4 -right-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium animate-pulse">
@@ -358,8 +358,8 @@ function App() {
                 </p>
                 <div className="bg-gray-100 rounded-xl p-4">
                   <img 
-                    src="https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg?auto=compress&cs=tinysrgb&w=400"
-                    alt="Download Echo app screenshot"
+                    src="/8c5965e9-4f29-423e-99b6-2b67f134d791 (1) copy.png"
+                    alt="Echo's forest environment with meditation and walking paths"
                     className="w-full h-48 object-cover rounded-lg"
                   />
                 </div>
@@ -378,8 +378,8 @@ function App() {
                 </p>
                 <div className="bg-gray-100 rounded-xl p-4">
                   <img 
-                    src="https://images.pexels.com/photos/1002638/pexels-photo-1002638.jpeg?auto=compress&cs=tinysrgb&w=400"
-                    alt="Meet Echo 3D fox customization screen"
+                    src="/ChatGPT Image Sep 19, 2025, 12_55_12 PM.png"
+                    alt="Meet Echo, your adorable 3D fox companion ready for wellness activities"
                     className="w-full h-48 object-cover rounded-lg"
                   />
                 </div>
@@ -398,8 +398,8 @@ function App() {
                 </p>
                 <div className="bg-gray-100 rounded-xl p-4">
                   <img 
-                    src="https://images.pexels.com/photos/3822621/pexels-photo-3822621.jpeg?auto=compress&cs=tinysrgb&w=400"
-                    alt="Echo and user wellness transformation journey"
+                    src="/8c5965e9-4f29-423e-99b6-2b67f134d791 (1) copy.png"
+                    alt="Echo's wellness journey with global letter exchange and meditation features"
                     className="w-full h-48 object-cover rounded-lg"
                   />
                 </div>
@@ -711,8 +711,8 @@ function App() {
               <h3 className="font-semibold mb-4">Support</h3>
               <ul className="space-y-2 text-gray-400">
                 <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+                <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
+                <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Community</a></li>
               </ul>
