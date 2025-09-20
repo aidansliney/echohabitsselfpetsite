@@ -1,14 +1,18 @@
 import React from 'react';
 import { ArrowLeft, Shield, Eye, Lock, Globe, Smartphone, Heart } from 'lucide-react';
 
-const PrivacyPolicy = () => {
+interface PrivacyPolicyProps {
+  onNavigateBack: () => void;
+}
+
+const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onNavigateBack }) => {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
       <header className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <button 
-            onClick={() => window.history.back()}
+            onClick={onNavigateBack}
             className="flex items-center text-white/80 hover:text-white mb-6 transition-colors"
           >
             <ArrowLeft className="w-5 h-5 mr-2" />

@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsOfService from './components/TermsOfService';
 import { 
   Heart, 
   Smartphone, 
@@ -22,6 +24,7 @@ import {
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState('home');
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
@@ -51,6 +54,21 @@ function App() {
     }
     setIsMenuOpen(false);
   };
+
+  const navigateToPage = (page: string) => {
+    setCurrentPage(page);
+    setIsMenuOpen(false);
+    window.scrollTo(0, 0);
+  };
+
+  // Render different pages based on currentPage state
+  if (currentPage === 'privacy') {
+    return <PrivacyPolicy onNavigateBack={() => setCurrentPage('home')} />;
+  }
+
+  if (currentPage === 'terms') {
+    return <TermsOfService onNavigateBack={() => setCurrentPage('home')} />;
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -711,8 +729,8 @@ function App() {
               <h3 className="font-semibold mb-4">Support</h3>
               <ul className="space-y-2 text-gray-400">
                 <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
+                <li><button onClick={() => navigateToPage('privacy')} className="hover:text-white transition-colors">Privacy Policy</button></li>
+                <li><button onClick={() => navigateToPage('terms')} className="hover:text-white transition-colors">Terms of Service</button></li>
                 <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Community</a></li>
               </ul>
