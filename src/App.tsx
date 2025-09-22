@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsOfService from './components/TermsOfService';
 import { 
   Heart, 
   Smartphone, 
@@ -22,6 +24,7 @@ import {
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState('home');
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
@@ -51,6 +54,21 @@ function App() {
     }
     setIsMenuOpen(false);
   };
+
+  const navigateToPage = (page: string) => {
+    setCurrentPage(page);
+    setIsMenuOpen(false);
+    window.scrollTo(0, 0);
+  };
+
+  // Render different pages based on currentPage state
+  if (currentPage === 'privacy') {
+    return <PrivacyPolicy onNavigateBack={() => setCurrentPage('home')} />;
+  }
+
+  if (currentPage === 'terms') {
+    return <TermsOfService onNavigateBack={() => setCurrentPage('home')} />;
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -378,8 +396,8 @@ function App() {
                 </p>
                 <div className="bg-gray-100 rounded-xl p-4">
                   <img 
-                    src="/ChatGPT Image Sep 19, 2025, 12_55_12 PM.png"
-                    alt="Meet Echo, your adorable 3D fox companion ready for wellness activities"
+                    src="/8a59cfb7-d3d0-4e06-9ad1-4ab809838d65 copy.png"
+                    alt="Meet Echo and baby Echo - your adorable 3D fox companions ready for wellness activities"
                     className="w-full h-48 object-cover rounded-lg"
                   />
                 </div>
@@ -398,8 +416,8 @@ function App() {
                 </p>
                 <div className="bg-gray-100 rounded-xl p-4">
                   <img 
-                    src="/8c5965e9-4f29-423e-99b6-2b67f134d791 (1) copy.png"
-                    alt="Echo's wellness journey with global letter exchange and meditation features"
+                    src="/0e6fd0d9-3d86-4cf9-bfd2-f5656eab7c86 copy.png"
+                    alt="Super Echo ready to transform your wellness journey with superpowers and strength"
                     className="w-full h-48 object-cover rounded-lg"
                   />
                 </div>
@@ -521,10 +539,10 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Start Free, Upgrade When Ready
+              Choose Your Wellness Journey
             </h2>
             <p className="text-xl text-gray-600">
-              Powerful wellness tools for everyone, with premium features for deeper growth
+              Start free and upgrade when you're ready for premium features
             </p>
           </div>
 
@@ -533,93 +551,116 @@ function App() {
             <div className="bg-white rounded-3xl p-8 shadow-lg border-2 border-gray-100">
               <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">Echo Free</h3>
-                <div className="text-5xl font-bold text-gray-900 mb-2">$0</div>
-                <div className="text-gray-600">Forever free</div>
+                <div className="text-4xl font-bold text-gray-900 mb-2">$0</div>
+                <p className="text-gray-600">Forever free</p>
               </div>
-
+              
               <ul className="space-y-4 mb-8">
                 <li className="flex items-center">
                   <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span>3D Fox Companion with basic customization</span>
+                  <span className="text-gray-700">Your 3D fox companion Echo</span>
                 </li>
                 <li className="flex items-center">
                   <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span>Core habit tracking (6 wellness areas)</span>
+                  <span className="text-gray-700">Basic habit tracking (6 core areas)</span>
                 </li>
                 <li className="flex items-center">
                   <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span>AI conversations with Echo</span>
+                  <span className="text-gray-700">AI conversations with Echo</span>
                 </li>
                 <li className="flex items-center">
                   <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span>Basic guided activities</span>
+                  <span className="text-gray-700">Global letter exchange</span>
                 </li>
                 <li className="flex items-center">
                   <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span>Global letter exchange</span>
+                  <span className="text-gray-700">Basic meditation & walking</span>
                 </li>
                 <li className="flex items-center">
                   <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span>Cloud sync & backup</span>
+                  <span className="text-gray-700">Cloud sync across devices</span>
                 </li>
               </ul>
-
-              <button className="w-full bg-gray-100 text-gray-800 py-4 rounded-xl font-semibold hover:bg-gray-200 transition-colors">
-                Get Started Free
+              
+              <button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all">
+                Download Free
               </button>
             </div>
 
             {/* Premium Plan */}
-            <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-3xl p-8 shadow-2xl border-2 border-blue-200 relative">
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-orange-400 to-pink-500 text-white px-6 py-2 rounded-full text-sm font-bold">
-                Most Popular
+            <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-3xl p-8 shadow-xl text-white relative">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-4 py-1 rounded-full text-sm font-semibold">
+                  Most Popular
+                </div>
               </div>
               
-              <div className="text-center mb-8 text-white">
+              <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold mb-2">Echo Plus</h3>
-                <div className="text-5xl font-bold mb-2">$4.99</div>
-                <div className="opacity-90">per month</div>
+                <div className="text-4xl font-bold mb-2">$4.99</div>
+                <p className="text-blue-100">per month</p>
+                <p className="text-sm text-blue-100 mt-2">7-day free trial</p>
               </div>
-
-              <ul className="space-y-4 mb-8 text-white">
+              
+              <ul className="space-y-4 mb-8">
                 <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-300 mr-3" />
-                  <span><strong>Everything in Free</strong></span>
+                  <CheckCircle className="w-5 h-5 text-green-400 mr-3" />
+                  <span>Everything in Echo Free</span>
                 </li>
                 <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-300 mr-3" />
-                  <span>Advanced 3D customization & outfits</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-300 mr-3" />
+                  <CheckCircle className="w-5 h-5 text-green-400 mr-3" />
                   <span>Unlimited custom habits</span>
                 </li>
                 <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-300 mr-3" />
-                  <span>Premium guided yoga & pilates</span>
+                  <CheckCircle className="w-5 h-5 text-green-400 mr-3" />
+                  <span>Advanced progress analytics</span>
                 </li>
                 <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-300 mr-3" />
-                  <span>Advanced AI insights & coaching</span>
+                  <CheckCircle className="w-5 h-5 text-green-400 mr-3" />
+                  <span>Premium Echo outfits & accessories</span>
                 </li>
                 <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-300 mr-3" />
-                  <span>Detailed analytics & reports</span>
+                  <CheckCircle className="w-5 h-5 text-green-400 mr-3" />
+                  <span>Yoga & pilates sessions</span>
                 </li>
                 <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-300 mr-3" />
-                  <span>Priority customer support</span>
+                  <CheckCircle className="w-5 h-5 text-green-400 mr-3" />
+                  <span>Extended meditation library</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="w-5 h-5 text-green-400 mr-3" />
+                  <span>Priority AI responses</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="w-5 h-5 text-green-400 mr-3" />
+                  <span>Export your wellness data</span>
                 </li>
               </ul>
-
-              <button className="w-full bg-white text-blue-600 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-colors">
-                Start 7-Day Free Trial
+              
+              <button className="w-full bg-white text-blue-600 py-4 rounded-xl font-semibold hover:bg-gray-50 transform hover:scale-105 transition-all">
+                Start Free Trial
               </button>
             </div>
           </div>
 
-          <div className="text-center mt-8 text-gray-600">
-            <p>✓ Cancel anytime • ✓ No long-term commitment • ✓ 7-day money-back guarantee</p>
+          <div className="text-center mt-12">
+            <p className="text-gray-600 mb-4">
+              Cancel anytime. No hidden fees. Your data is always yours.
+            </p>
+            <div className="flex items-center justify-center space-x-6 text-sm text-gray-500">
+              <div className="flex items-center">
+                <Shield className="w-4 h-4 mr-1" />
+                <span>Secure payments</span>
+              </div>
+              <div className="flex items-center">
+                <Award className="w-4 h-4 mr-1" />
+                <span>30-day money back</span>
+              </div>
+              <div className="flex items-center">
+                <Users className="w-4 h-4 mr-1" />
+                <span>Join 10,000+ users</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -711,10 +752,10 @@ function App() {
               <h3 className="font-semibold mb-4">Support</h3>
               <ul className="space-y-2 text-gray-400">
                 <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Community</a></li>
+                <li><button onClick={() => navigateToPage('privacy')} className="hover:text-white transition-colors">Privacy Policy</button></li>
+                <li><button onClick={() => navigateToPage('terms')} className="hover:text-white transition-colors">Terms of Service</button></li>
               </ul>
             </div>
           </div>
@@ -724,6 +765,26 @@ function App() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Animation Elements */}
+      <div className="fixed top-20 left-10 animate-bounce">
+        <Sparkles className="w-6 h-6 text-purple-500 opacity-70" />
+      </div>
+      <div className="fixed top-32 right-16 animate-pulse">
+        <Star className="w-5 h-5 text-yellow-500 opacity-60" />
+      </div>
+      <div className="fixed bottom-32 left-20 animate-bounce" style={{ animationDelay: '1s' }}>
+        <MessageCircle className="w-5 h-5 text-blue-500 opacity-50" />
+      </div>
+      <div className="fixed bottom-20 right-10 animate-pulse" style={{ animationDelay: '2s' }}>
+        <Globe className="w-6 h-6 text-green-500 opacity-60" />
+      </div>
+      <div className="fixed top-1/2 left-8 animate-bounce" style={{ animationDelay: '0.5s' }}>
+        <BarChart3 className="w-4 h-4 text-indigo-500 opacity-40" />
+      </div>
+      <div className="fixed top-1/3 right-12 animate-pulse" style={{ animationDelay: '1.5s' }}>
+        <Cloud className="w-5 h-5 text-teal-500 opacity-50" />
+      </div>
     </div>
   );
 }
